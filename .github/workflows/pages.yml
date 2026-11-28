@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy ASTRA CYBER to GitHub Pages
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: false
 
 jobs:
@@ -22,13 +22,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Restore HTML markup for Pages
+        run: |
+          mkdir -p _site
+          sed -e 's/&lt;/\x3c/g' -e 's/&gt;/\x3e/g' index.html > _site/index.html
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: _site
 
   deploy:
     needs: build
