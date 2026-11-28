@@ -1,0 +1,1187 @@
+!DOCTYPE html>
+html lang="en"
+head
+    meta charset="UTF-8"
+    meta name="viewport" content="width=device-width, initial-scale=1.0"
+    meta name="description" content="ASTRA CYBER - Build a better future with technology. Portfolio of KRYZENSYS showcasing Full-Stack, AI, Mobile, and CyberTech projects."
+    meta name="theme-color" content="#0a0a0f"
+    meta property="og:title" content="ASTRA CYBER | KRYZENSYS Portfolio"
+    meta property="og:description" content="Build a better future with technology. Exploring Full-Stack, AI, Mobile, and CyberTech."
+    meta property="og:type" content="website"
+    title>ASTRA CYBER | KRYZENSYS Portfolio
+    style>
+    :root {
+        --bg: #0a0a0f;
+        --bg-card: #12121a;
+        --bg-sidebar: #0d0d14;
+        --violet: #7c3aed;
+        --cyan: #06d6a0;
+        --cyan-glow: #00e5ff;
+        --text: #e0e0e8;
+        --text-muted: #8888a0;
+        --border: #1e1e2e;
+        --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        --font-mono: 'Cascadia Code', 'Fira Code', monospace;
+        --transition: 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+        scroll-behavior: smooth;
+        scrollbar-width: thin;
+        scrollbar-color: var(--violet) var(--bg);
+    }
+
+    body {
+        font-family: var(--font-main);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+
+    /* Starfield Canvas */
+    #starfield {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    /* Layout */
+    .app-layout {
+        display: flex;
+        min-height: 100vh;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 280px;
+        height: 100vh;
+        background: var(--bg-sidebar);
+        border-right: 1px solid var(--border);
+        padding: 2rem 1.5rem;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    .sidebar-logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--violet), var(--cyan-glow));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .sidebar-tagline {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        margin-bottom: 2rem;
+    }
+
+    .sidebar-nav {
+        list-style: none;
+        flex: 1;
+    }
+
+    .sidebar-nav li { margin-bottom: 0.25rem; }
+
+    .sidebar-nav a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.6rem 0.75rem;
+        color: var(--text-muted);
+        text-decoration: none;
+        border-radius: 8px;
+        transition: var(--transition);
+        font-size: 0.95rem;
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-nav a:focus-visible {
+        background: rgba(124, 58, 237, 0.15);
+        color: var(--cyan-glow);
+    }
+
+    .sidebar-nav a:focus-visible {
+        outline: 2px solid var(--cyan-glow);
+        outline-offset: 2px;
+    }
+
+    .sidebar-nav a .nav-icon {
+        width: 20px;
+        text-align: center;
+        font-size: 1.1rem;
+    }
+
+    .sidebar-footer {
+        border-top: 1px solid var(--border);
+        padding-top: 1rem;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+
+    .sidebar-footer a {
+        color: var(--cyan);
+        text-decoration: none;
+    }
+
+    /* Mobile Nav Toggle */
+    .mobile-nav-toggle {
+        display: none;
+        position: fixed;
+        top: 1rem;
+        left: 1rem;
+        z-index: 200;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        color: var(--cyan-glow);
+        font-size: 1.5rem;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mobile-nav-toggle:focus-visible {
+        outline: 2px solid var(--cyan-glow);
+        outline-offset: 2px;
+    }
+
+    .mobile-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.7);
+        z-index: 150;
+    }
+
+    /* Main Content */
+    .main-content {
+        flex: 1;
+        margin-left: 280px;
+        padding: 0;
+    }
+
+    /* Hero Section */
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 4rem 2rem;
+        position: relative;
+    }
+
+    /* Orbital 3D Emblem */
+    .emblem-container {
+        width: 150px;
+        height: 150px;
+        perspective: 600px;
+        margin-bottom: 2rem;
+    }
+
+    .emblem {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        animation: orbit 8s linear infinite;
+    }
+
+    @keyframes orbit {
+        from { transform: rotateY(0deg) rotateX(15deg); }
+        to { transform: rotateY(360deg) rotateX(15deg); }
+    }
+
+    .emblem-ring {
+        position: absolute;
+        border: 2px solid var(--cyan-glow);
+        border-radius: 50%;
+        opacity: 0.6;
+    }
+
+    .emblem-ring:nth-child(1) {
+        width: 120px; height: 120px;
+        top: 15px; left: 15px;
+        animation: ring-rotate1 4s linear infinite;
+    }
+
+    .emblem-ring:nth-child(2) {
+        width: 100px; height: 100px;
+        top: 25px; left: 25px;
+        border-color: var(--violet);
+        animation: ring-rotate2 6s linear infinite;
+    }
+
+    .emblem-ring:nth-child(3) {
+        width: 80px; height: 80px;
+        top: 35px; left: 35px;
+        animation: ring-rotate1 3s linear infinite reverse;
+    }
+
+    @keyframes ring-rotate1 {
+        from { transform: rotateX(60deg) rotateZ(0deg); }
+        to { transform: rotateX(60deg) rotateZ(360deg); }
+    }
+
+    @keyframes ring-rotate2 {
+        from { transform: rotateY(60deg) rotateZ(0deg); }
+        to { transform: rotateY(60deg) rotateZ(360deg); }
+    }
+
+    .emblem-core {
+        position: absolute;
+        width: 50px; height: 50px;
+        top: 50px; left: 50px;
+        background: radial-gradient(circle, var(--cyan-glow), var(--violet));
+        border-radius: 50%;
+        box-shadow: 0 0 30px var(--cyan-glow), 0 0 60px rgba(124, 58, 237, 0.4);
+    }
+
+    /* Floating Holographic Rings */
+    .holographic-rings {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    .holo-ring {
+        position: absolute;
+        border: 1px solid rgba(0, 229, 255, 0.15);
+        border-radius: 50%;
+        animation: holo-float 6s ease-in-out infinite;
+    }
+
+    .holo-ring:nth-child(1) { width: 300px; height: 300px; top: 10%; left: 5%; animation-delay: 0s; }
+    .holo-ring:nth-child(2) { width: 200px; height: 200px; bottom: 15%; right: 10%; animation-delay: 2s; }
+    .holo-ring:nth-child(3) { width: 250px; height: 250px; top: 40%; right: 5%; animation-delay: 4s; }
+
+    @keyframes holo-float {
+        0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+        50% { transform: translateY(-20px) scale(1.05); opacity: 0.6; }
+    }
+
+    .hero-headline {
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        font-weight: 900;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        background: linear-gradient(135deg, var(--violet), var(--cyan-glow), var(--violet));
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradient-shift 4s ease infinite;
+        margin-bottom: 1rem;
+    }
+
+    @keyframes gradient-shift {
+        0% { background-position: 0% center; }
+        50% { background-position: 100% center; }
+        100% { background-position: 0% center; }
+    }
+
+    .hero-tagline {
+        font-size: clamp(1rem, 2.5vw, 1.4rem);
+        color: var(--text-muted);
+        margin-bottom: 2rem;
+        max-width: 600px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.85rem 1.8rem;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: var(--transition);
+        cursor: pointer;
+        border: none;
+    }
+
+    .btn:focus-visible {
+        outline: 2px solid var(--cyan-glow);
+        outline-offset: 3px;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--violet), #5b21b6);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+    }
+
+    .btn-secondary {
+        background: transparent;
+        border: 2px solid var(--cyan);
+        color: var(--cyan-glow);
+    }
+
+    .btn-secondary:hover {
+        background: rgba(6, 214, 160, 0.1);
+        transform: translateY(-2px);
+    }
+
+    /* Sections */
+    .section {
+        padding: 5rem 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .section.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .section-title {
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        background: linear-gradient(90deg, var(--violet), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .section-divider {
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--violet), var(--cyan));
+        border-radius: 2px;
+        margin-bottom: 2rem;
+    }
+
+    /* About */
+    .about-content {
+        display: flex;
+        gap: 2rem;
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .about-text {
+        flex: 2;
+        min-width: 300px;
+    }
+
+    .about-text p {
+        margin-bottom: 1rem;
+        color: var(--text-muted);
+    }
+
+    .about-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .tag {
+        padding: 0.3rem 0.8rem;
+        background: rgba(124, 58, 237, 0.15);
+        border: 1px solid rgba(124, 58, 237, 0.3);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        color: var(--violet);
+    }
+
+    /* Projects */
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .project-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        transform-style: preserve-3d;
+        cursor: pointer;
+    }
+
+    .project-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(0, 229, 255, 0.1));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .project-card:hover::before,
+    .project-card:focus-within::before {
+        opacity: 1;
+    }
+
+    .project-card:hover,
+    .project-card:focus-within {
+        transform: translateY(-4px);
+        border-color: var(--violet);
+        box-shadow: 0 8px 30px rgba(124, 58, 237, 0.2);
+    }
+
+    .project-card:focus-within {
+        outline: 2px solid var(--cyan-glow);
+        outline-offset: 2px;
+    }
+
+    .project-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        color: var(--text);
+    }
+
+    .project-card h3 a {
+        color: var(--text);
+        text-decoration: none;
+        transition: var(--transition);
+    }
+
+    .project-card h3 a:hover,
+    .project-card h3 a:focus-visible {
+        color: var(--cyan-glow);
+    }
+
+    .project-card p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .project-card .project-link {
+        color: var(--cyan);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .project-card .project-link:hover {
+        text-decoration: underline;
+    }
+
+    .project-card.profile-project {
+        opacity: 0.8;
+        border-style: dashed;
+    }
+
+    .project-card.profile-project h3 {
+        color: var(--text-muted);
+        font-size: 1rem;
+    }
+
+    .project-card .profile-badge {
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        background: rgba(6, 214, 160, 0.1);
+        border: 1px solid rgba(6, 214, 160, 0.3);
+        border-radius: 4px;
+        font-size: 0.75rem;
+        color: var(--cyan);
+        margin-bottom: 0.5rem;
+    }
+
+    /* Stack */
+    .stack-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .stack-category h3 {
+        font-size: 1.1rem;
+        color: var(--cyan);
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .stack-list {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .stack-item {
+        padding: 0.35rem 0.75rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        transition: var(--transition);
+    }
+
+    .stack-item:hover {
+        border-color: var(--violet);
+        color: var(--text);
+    }
+
+    /* GitHub Stats */
+    .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .stat-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .stat-card .stat-value {
+        font-size: 2.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, var(--violet), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .stat-card .stat-label {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        margin-top: 0.25rem;
+    }
+
+    .api-unavailable {
+        color: var(--text-muted);
+        font-style: italic;
+        font-size: 0.9rem;
+    }
+
+    /* Mission */
+    .mission-timeline {
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .mission-step {
+        flex: 1;
+        min-width: 200px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+        position: relative;
+    }
+
+    .mission-step::before {
+        content: attr(data-step);
+        position: absolute;
+        top: -12px;
+        left: 1.5rem;
+        background: linear-gradient(135deg, var(--violet), var(--cyan));
+        color: white;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        font-weight: 700;
+    }
+
+    .mission-step h3 {
+        font-size: 1.2rem;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--cyan);
+    }
+
+    .mission-step p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+
+    /* Connect */
+    .connect-links {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .connect-card {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.5rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        text-decoration: none;
+        color: var(--text);
+        transition: var(--transition);
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .connect-card:hover,
+    .connect-card:focus-visible {
+        border-color: var(--violet);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(124, 58, 237, 0.2);
+    }
+
+    .connect-card:focus-visible {
+        outline: 2px solid var(--cyan-glow);
+        outline-offset: 2px;
+    }
+
+    .connect-card .connect-icon {
+        font-size: 1.5rem;
+    }
+
+    .connect-card .connect-text h4 {
+        font-size: 1rem;
+        margin-bottom: 0.15rem;
+    }
+
+    .connect-card .connect-text span {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+
+    /* Footer */
+    .footer {
+        text-align: center;
+        padding: 3rem 2rem;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        border-top: 1px solid var(--border);
+        margin-top: 3rem;
+    }
+
+    .footer a {
+        color: var(--cyan);
+        text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .sidebar {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        .mobile-nav-toggle {
+            display: flex;
+        }
+
+        .mobile-overlay.active {
+            display: block;
+        }
+
+        .main-content {
+            margin-left: 0;
+        }
+
+        .section {
+            padding: 3rem 1.5rem;
+        }
+
+        .projects-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .mission-timeline {
+            flex-direction: column;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hero {
+            padding: 3rem 1rem;
+        }
+
+        .emblem-container {
+            width: 120px;
+            height: 120px;
+        }
+
+        .emblem-ring:nth-child(1) { width: 90px; height: 90px; top: 15px; left: 15px; }
+        .emblem-ring:nth-child(2) { width: 75px; height: 75px; top: 22px; left: 22px; }
+        .emblem-ring:nth-child(3) { width: 60px; height: 60px; top: 30px; left: 30px; }
+        .emblem-core { width: 40px; height: 40px; top: 40px; left: 40px; }
+    }
+    /style>
+/head>
+body>
+    canvas id="starfield" aria-hidden="true">/canvas>
+
+    button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        &#9776;/button>
+
+    div class="mobile-overlay">/div>
+
+    div class="app-layout">
+        aside class="sidebar" aria-label="Main navigation">
+            div class="sidebar-logo">ASTRA CYBER/div>
+            div class="sidebar-tagline">Build a better future with technology./div>
+
+            ul class="sidebar-nav">
+                li>a href="#home" aria-label="Home">
+                    span class="nav-icon">/li> Home
+                /a>
+                li>a href="#about" aria-label="About">
+                    span class="nav-icon">/li> About
+                /a>
+                li>a href="#projects" aria-label="Projects">
+                    span class="nav-icon">/li> Projects
+                /a>
+                li>a href="#stack" aria-label="Tech Stack">
+                    span class="nav-icon">/li> Stack
+                /a>
+                li>a href="#github" aria-label="GitHub Stats">
+                    span class="nav-icon">/li> GitHub
+                /a>
+                li>a href="#mission" aria-label="Mission">
+                    span class="nav-icon">/li> Mission
+                /a>
+                li>a href="#connect" aria-label="Connect">
+                    span class="nav-icon">/li> Connect
+                /a>
+            /ul>
+
+            div class="sidebar-footer">
+                a href="https://github.com/KRYZENSYS" target="_blank" rel="noopener">KRYZENSYS on GitHub/a>
+                br>
+                &copy; 2025 ASTRA CYBER
+            /div>
+        /aside>
+
+        main class="main-content">
+            /* Hero */
+            section id="home" class="hero">
+                div class="holographic-rings" aria-hidden="true">
+                    div class="holo-ring">/div>
+                    div class="holo-ring">/div>
+                    div class="holo-ring">/div>
+                /div>
+
+                div class="emblem-container" aria-label="ASTRA CYBER emblem">
+                    div class="emblem">
+                        div class="emblem-ring">/div>
+                        div class="emblem-ring">/div>
+                        div class="emblem-ring">/div>
+                        div class="emblem-core">/div>
+                    /div>
+                /div>
+
+                h1 class="hero-headline">ASTRA CYBER/h1>
+                p class="hero-tagline">Build a better future with technology./p>
+
+                div class="hero-buttons">
+                    a href="#projects" class="btn btn-primary">View Projects &rarr;/a>
+                    a href="#connect" class="btn btn-secondary">Get in Touch/a>
+                /div>
+            /section>
+
+            /* About */
+            section id="about" class="section">
+                h2 class="section-title">About ASTRA CYBER/h2>
+                div class="section-divider">/div>
+
+                div class="about-content">
+                    div class="about-text">
+                        p>Strongest among them all./p>
+                        p>ASTRA CYBER, led by KRYZENSYS, is based in Uzbekistan and focuses on building practical digital solutions. We specialize in Full-Stack development, AI, mobile applications, and CyberTech — creating tools, bots, web and mobile experiences that make a real difference./p>
+                        p>Our mission is to leverage cutting-edge technology to build a better future through innovation, security, and clean engineering./p>
+                        div class="about-tags">
+                            span class="tag">Full-Stack/span>
+                            span class="tag">AI/span>
+                            span class="tag">Mobile/span>
+                            span class="tag">CyberTech/span>
+                            span class="tag">Uzbekistan/span>
+                        /div>
+                    /div>
+                /div>
+            /section>
+
+            /* Projects */
+            section id="projects" class="section">
+                h2 class="section-title">Projects/h2>
+                div class="section-divider">/div>
+
+                div class="projects-grid">
+                    /* Project 1 */
+                    div class="project-card" tabindex="0">
+                        h3>a href="https://github.com/KRYZENSYS/ASTRA-RADAR" target="_blank" rel="noopener">ASTRA-RADAR/a>/h3>
+                        p>Real-time threat monitoring and security dashboard./p>
+                        a href="https://github.com/KRYZENSYS/ASTRA-RADAR" target="_blank" rel="noopener" class="project-link">View on GitHub &rarr;/a>
+                    /div>
+
+                    /* Project 2 */
+                    div class="project-card" tabindex="0">
+                        h3>a href="https://github.com/KRYZENSYS/Astra-yordamchi-" target="_blank" rel="noopener">Astra Yordamchi/a>/h3>
+                        p>AI-powered assistant bot for automated support./p>
+                        a href="https://github.com/KRYZENSYS/Astra-yordamchi-" target="_blank" rel="noopener" class="project-link">View on GitHub &rarr;/a>
+                    /div>
+
+                    /* Project 3 */
+                    div class="project-card" tabindex="0">
+                        h3>a href="https://github.com/KRYZENSYS/KryzenVIP-Bot" target="_blank" rel="noopener">KryzenVIP-Bot/a>/h3>
+                        p>Premium Telegram bot with VIP management features./p>
+                        a href="https://github.com/KRYZENSYS/KryzenVIP-Bot" target="_blank" rel="noopener" class="project-link">View on GitHub &rarr;/a>
+                    /div>
+
+                    /* Project 4 */
+                    div class="project-card" tabindex="0">
+                        h3>a href="https://github.com/KRYZENSYS/kryzen-ai-portfolio" target="_blank" rel="noopener">Kryzen AI Portfolio/a>/h3>
+                        p>AI-enhanced personal portfolio platform./p>
+                        a href="https://github.com/KRYZENSYS/kryzen-ai-portfolio" target="_blank" rel="noopener" class="project-link">View on GitHub &rarr;/a>
+                    /div>
+
+                    /* Project 5 */
+                    div class="project-card" tabindex="0">
+                        h3>a href="https://github.com/KRYZENSYS/00o-platform" target="_blank" rel="noopener">00o-platform/a>/h3>
+                        p>Multi-purpose platform for digital services./p>
+                        a href="https://github.com/KRYZENSYS/00o-platform" target="_blank" rel="noopener" class="project-link">View on GitHub &rarr;/a>
+                    /div>
+
+                    /* Project 6 */
+                    div class="project-card" tabindex="0">
+                        h3>a href="https://github.com/KRYZENSYS/kryzenverse" target="_blank" rel="noopener">KryzenVerse/a>/h3>
+                        p>Immersive digital ecosystem and community platform./p>
+                        a href="https://github.com/KRYZENSYS/kryzenverse" target="_blank" rel="noopener" class="project-link">View on GitHub &rarr;/a>
+                    /div>
+
+                    /* Profile Project - MetaGuard */
+                    div class="project-card profile-project" tabindex="0">
+                        span class="profile-badge">Profile Project/span>
+                        h3>MetaGuard/h3>
+                        p>Cybersecurity profile project. Check the GitHub profile for updates./p>
+                        a href="https://github.com/KRYZENSYS" target="_blank" rel="noopener" class="project-link">View on Profile &rarr;/a>
+                    /div>
+
+                    /* Profile Project - Apocalypse Zero */
+                    div class="project-card profile-project" tabindex="0">
+                        span class="profile-badge">Profile Project/span>
+                        h3>Apocalypse Zero/h3>
+                        p>Security research project. Follow development on the profile./p>
+                        a href="https://github.com/KRYZENSYS" target="_blank" rel="noopener" class="project-link">View on Profile &rarr;/a>
+                    /div>
+                /div>
+            /section>
+
+            /* Stack */
+            section id="stack" class="section">
+                h2 class="section-title">Tech Stack/h2>
+                div class="section-divider">/div>
+
+                div class="stack-grid">
+                    div class="stack-category">
+                        h3>/code> Languages/h3>
+                        ul class="stack-list">
+                            li class="stack-item">Python/li>
+                            li class="stack-item">TypeScript/li>
+                            li class="stack-item">JavaScript/li>
+                            li class="stack-item">Bash/li>
+                        /ul>
+                    /div>
+
+                    div class="stack-category">
+                        h3>/world> Web/h3>
+                        ul class="stack-list">
+                            li class="stack-item">React/li>
+                            li class="stack-item">Node.js/li>
+                            li class="stack-item">HTML/CSS/li>
+                            li class="stack-item">Tailwind/li>
+                        /ul>
+                    /div>
+
+                    div class="stack-category">
+                        h3>/shield> Security/h3>
+                        ul class="stack-list">
+                            li class="stack-item">Linux/li>
+                            li class="stack-item">Kali NetHunter/li>
+                            li class="stack-item">Networking/li>
+                            li class="stack-item">OSINT/li>
+                        /ul>
+                    /div>
+
+                    div class="stack-category">
+                        h3>/wrench> Tools/h3>
+                        ul class="stack-list">
+                            li class="stack-item">Git/li>
+                            li class="stack-item">Docker/li>
+                            li class="stack-item">Telegram Bots/li>
+                            li class="stack-item">VS Code/li>
+                        /ul>
+                    /div>
+                /div>
+            /section>
+
+            /* GitHub Stats */
+            section id="github" class="section">
+                h2 class="section-title">GitHub Stats/h2>
+                div class="section-divider">/div>
+
+                div class="stats-container">
+                    div class="stat-card">
+                        div class="stat-value" id="stat-followers">Loading.../div>
+                        div class="stat-label">Followers/div>
+                    /div>
+                    div class="stat-card">
+                        div class="stat-value" id="stat-repos">Loading.../div>
+                        div class="stat-label">Repositories/div>
+                    /div>
+                    div class="stat-card">
+                        div class="stat-value" id="stat-stars">Loading.../div>
+                        div class="stat-label">Total Stars/div>
+                    /div>
+                    div class="stat-card">
+                        div class="stat-value" id="stat-following">Loading.../div>
+                        div class="stat-label">Following/div>
+                    /div>
+                /div>
+                p class="api-unavailable" id="api-status" style="display:none;">GitHub API rate limit or unavailable. Stats shown are estimates./p>
+            /section>
+
+            /* Mission */
+            section id="mission" class="section">
+                h2 class="section-title">Mission Timeline/h2>
+                div class="section-divider">/div>
+
+                div class="mission-timeline">
+                    div class="mission-step" data-step="1">
+                        h3>Learn/h3>
+                        p>Continuously acquiring new knowledge in technology, security, and development methodologies./p>
+                    /div>
+                    div class="mission-step" data-step="2">
+                        h3>Build/h3>
+                        p>Creating robust, scalable solutions from concept to deployment — from bots to full platforms./p>
+                    /div>
+                    div class="mission-step" data-step="3">
+                        h3>Secure/h3>
+                        p>Implementing security-first practices, penetration testing, and defensive engineering./p>
+                    /div>
+                    div class="mission-step" data-step="4">
+                        h3>Scale/h3>
+                        p>Expanding projects for real-world impact, improving reliability and reach./p>
+                    /div>
+                /div>
+            /section>
+
+            /* Connect */
+            section id="connect" class="section">
+                h2 class="section-title">Connect/h2>
+                div class="section-divider">/div>
+
+                div class="connect-links">
+                    a href="https://github.com/KRYZENSYS" target="_blank" rel="noopener" class="connect-card">
+                        span class="connect-icon">/code>/span>
+                        div class="connect-text">
+                            h4>GitHub/h4>
+                            span>KRYZENSYS
+                        /div>
+                    /a>
+                    a href="https://t.me/FirdavsVIP" target="_blank" rel="noopener" class="connect-card">
+                        span class="connect-icon">/paper-plane>/span>
+                        div class="connect-text">
+                            h4>Telegram/h4>
+                            span>@FirdavsVIP
+                        /div>
+                    /a>
+                /div>
+            /section>
+
+            /* Footer */
+            footer class="footer">
+                p>Powered by ASTRA CYBER &middot; Built with passion./p>
+                p>A span>github.com/KRYZENSYS/a> &middot;
+                a href="https://t.me/FirdavsVIP" target="_blank" rel="noopener">Telegram/a>
+            /footer>
+        /main>
+    /div>
+
+    script>
+    // Starfield Canvas
+    const starfield = document.getElementById('starfield');
+    const ctx = starfield.getContext('2d');
+    let stars = [];
+    const STAR_COUNT = 150;
+
+    function initStars() {
+        starfield.width = window.innerWidth;
+        starfield.height = window.innerHeight;
+        stars = [];
+        for (let i = 0; i STAR_COUNT; i++) {
+            stars.push({
+                x: Math.random() * starfield.width,
+                y: Math.random() * starfield.height,
+                radius: Math.random() * 1.5 + 0.5,
+                speed: Math.random() * 0.3 + 0.1,
+                opacity: Math.random() * 0.8 + 0.2
+            });
+        }
+    }
+
+    function drawStars() {
+        ctx.clearRect(0, 0, starfield.width, starfield.height);
+        stars.forEach(star => {
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(200, 200, 255, ${star.opacity})`;
+            ctx.fill();
+            star.y -= star.speed;
+            if (star.y 0) {
+                star.y = starfield.height;
+                star.x = Math.random() * starfield.width;
+            }
+        });
+        requestAnimationFrame(drawStars);
+    }
+
+    initStars();
+    drawStars();
+    window.addEventListener('resize', initStars);
+
+    // Scroll Reveal
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    sections.forEach(section => observer.observe(section));
+
+    // Mobile Nav
+    const mobileToggle = document.querySelector('.mobile-nav-toggle');
+    const mobileOverlay = document.querySelector('.mobile-overlay');
+    const sidebar = document.querySelector('.sidebar');
+
+    function toggleMobileNav() {
+        const isOpen = sidebar.classList.toggle('open');
+        mobileOverlay.classList.toggle('active', isOpen);
+        mobileToggle.setAttribute('aria-expanded', isOpen.toString());
+    }
+
+    mobileToggle.addEventListener('click', toggleMobileNav);
+    mobileOverlay.addEventListener('click', toggleMobileNav);
+
+    // Close mobile nav on link click
+    document.querySelectorAll('.sidebar-nav a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (sidebar.classList.contains('open')) {
+                toggleMobileNav();
+            }
+        });
+    });
+
+    // GitHub API Stats
+    async function fetchGitHubStats() {
+        const usersUrl = 'https://api.github.com/users/KRYZENSYS';
+        const reposUrl = 'https://api.github.com/users/KRYZENSYS/repos?per_page=100';
+
+        try {
+            const [userRes, reposRes] = await Promise.all([
+                fetch(usersUrl),
+                fetch(reposUrl)
+            ]);
+
+            if (!userRes.ok || !reposRes.ok) {
+                throw new Error('API rate limited or unavailable');
+            }
+
+            const user = await userRes.json();
+            const repos = await reposRes.json();
+
+            document.getElementById('stat-followers').textContent = user.followers || 0;
+            document.getElementById('stat-following').textContent = user.following || 0;
+            document.getElementById('stat-repos').textContent = repos.length || user.public_repos || 0;
+
+            let totalStars = 0;
+            repos.forEach(repo => { totalStars += repo.stargazers_count || 0; });
+            document.getElementById('stat-stars').textContent = totalStars;
+
+        } catch (err) {
+            document.getElementById('stat-followers').textContent = '?';
+            document.getElementById('stat-repos').textContent = '?';
+            document.getElementById('stat-stars').textContent = '?';
+            document.getElementById('stat-following').textContent = '?';
+            document.getElementById('api-status').style.display = 'block';
+            document.getElementById('api-status').textContent = 'GitHub API rate limit reached. Stats are unavailable.';
+        }
+    }
+
+    fetchGitHubStats();
+
+    // Parallax on scroll
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const holoRings = document.querySelectorAll('.holo-ring');
+        holoRings.forEach((ring, i) => {
+            const speed = 0.05 * (i + 1);
+            ring.style.transform = `translateY(${scrolled * speed}px)`;
+        });
+    }, { passive: true });
+    /script>
+/body>
+/html>
