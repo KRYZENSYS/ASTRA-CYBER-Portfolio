@@ -22,10 +22,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Restore HTML markup for Pages
+      - name: Decode HTML entities into valid markup
         run: |
           mkdir -p _site
-          sed -e 's/&lt;/\x3c/g' -e 's/&gt;/\x3e/g' index.html > _site/index.html
+          python3 -c 'from pathlib import Path; s = Path("index.html").read_text(encoding="utf-8"); Path("_site/index.html").write_text(s.replace("&lt;", chr(60)).replace("&gt;", chr(62)), encoding="utf-8")'
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
